@@ -58,4 +58,42 @@ public class TodoTask
         DueDate = dueDate;
         DueTime = dueTime;
     }
+
+    public void UpdateDetails(string title, string? description)
+    {
+        if (string.IsNullOrWhiteSpace(title))
+        {
+            throw new ArgumentException(
+                "Task title cannot be empty.",
+                nameof(title));
+        }
+
+        string normalizedTitle = title.Trim();
+
+        string? normalizedDescription = null;
+
+        if (!string.IsNullOrWhiteSpace(description))
+        {
+            normalizedDescription = description.Trim();
+        }
+
+        Title = normalizedTitle;
+        Description = normalizedDescription;
+
+    }
+
+    public void ChangeStatus(TodoStatus status)
+    {
+        if (!Enum.IsDefined(status))
+        {
+            throw new ArgumentException(
+                "Invalid task status.",
+                nameof(status));
+        }
+
+        Status = status;
+
+    }
+
 }
+
